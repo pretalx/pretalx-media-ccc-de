@@ -1,4 +1,5 @@
 from django import forms
+from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 from hierarkey.forms import HierarkeyForm
 
@@ -12,9 +13,12 @@ class MediaCCCDeSettingsForm(HierarkeyForm):
         super().__init__(*args, **kwargs)
         event = kwargs.get("obj")
         url = f"https://media.ccc.de/public/conferences/{event.settings.media_ccc_de_id or event.slug}"
-        self.fields["media_ccc_de_id"].help_text = _(
-            'The slug or ID used for your event in the media.ccc.de API – defaults to your event slug. Your event\'s data has to be available at <a href="{url}">{url}</a>'
-        ).format(url=url)
+        self.fields["media_ccc_de_id"].help_text = format_html(
+            _(
+                'The slug or ID used for your event in the media.ccc.de API – defaults to your event slug. Your event\'s data has to be available at <a href="{url}">{url}</a>'
+            ),
+            url=url,
+        )
         if not event.settings.media_ccc_de_id:
             self.fields["media_ccc_de_id"].initial = event.slug
 
@@ -31,7 +35,7 @@ class MediaCCCDeUrlForm(forms.Form):
             .filter(is_visible=True, submission__isnull=False)
             .order_by("start")
         )
-        video_data = {
+        self.video_data = {
             v.submission.code: v.url
             for v in MediaCccDeLink.objects.filter(
                 submission__event=event
@@ -40,10 +44,12 @@ class MediaCCCDeUrlForm(forms.Form):
         s = _("Go to video.")
         p = _("Go to talk page.")
         for talk in self.talks:
-            link = video_data.get(talk.submission.code)
-            help_text = f'<a href="{talk.submission.urls.public.full()}">{p}</a>'
+            link = self.video_data.get(talk.submission.code)
+            help_text = format_html(
+                '<a href="{}">{}</a>', talk.submission.urls.public.full(), p
+            )
             if link:
-                help_text += f' | <a href="{link}">{s}</a>'
+                help_text += format_html(' | <a href="{}">{}</a>', link, s)
             self.fields[f"video_id_{talk.submission.code}"] = forms.URLField(
                 required=False,
                 label=talk.submission.title,
