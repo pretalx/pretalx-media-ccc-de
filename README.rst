@@ -68,6 +68,11 @@ install pretalx up front yourself:
     Install the latest pretalx from git (runs before tests if no pretalx is installed).
 
 
+Security
+--------
+
+Please report security issues to security@pretalx.com.
+
 License
 -------
 
