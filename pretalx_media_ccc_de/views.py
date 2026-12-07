@@ -19,6 +19,14 @@ class MediaCCCDeSettings(PermissionRequired, FormView):
 
     def form_valid(self, form):
         form.save()
+        if form.has_changed():
+            self.request.event.log_action(
+                "pretalx_media_ccc_de.settings.update",
+                person=self.request.user,
+                orga=True,
+                old_data={key: form.initial.get(key) for key in form.fields},
+                new_data={key: form.cleaned_data.get(key) for key in form.fields},
+            )
         return super().form_valid(form)
 
     def post(self, request, *args, **kwargs):
@@ -35,7 +43,7 @@ class MediaCCCDeSettings(PermissionRequired, FormView):
             if not form.is_valid():
                 messages.error(request, form.errors)
                 return super().get(request, *args, **kwargs)
-            form.save()
+            form.save(user=request.user)
             messages.success(request, _("The URLs for this event have been changed."))
             return super().get(request, *args, **kwargs)
 

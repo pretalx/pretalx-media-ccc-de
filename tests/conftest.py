@@ -2,6 +2,7 @@ import datetime as dt
 
 import pytest
 from django.core import management
+from django.core.cache import cache
 from django_scopes import scopes_disabled
 
 from pretalx.event.domain.event import initialise_event
@@ -17,6 +18,11 @@ from pretalx.submission.models import Submission, SubmissionStates, SubmissionTy
 @pytest.fixture(scope="session", autouse=True)
 def collect_static(request):
     management.call_command("collectstatic", "--noinput", "--clear")
+
+
+@pytest.fixture(autouse=True)
+def clear_cache():
+    cache.clear()
 
 
 @pytest.fixture
