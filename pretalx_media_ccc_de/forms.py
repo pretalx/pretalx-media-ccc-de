@@ -58,7 +58,7 @@ class MediaCCCDeUrlForm(forms.Form):
                 help_text=help_text,
             )
 
-    def save(self):
+    def save(self, user=None):
         for talk in self.talks:
             url = self.cleaned_data.get(f"video_id_{talk.submission.code}")
             if url:
@@ -67,3 +67,12 @@ class MediaCCCDeUrlForm(forms.Form):
                 )
             else:
                 MediaCccDeLink.objects.filter(submission=talk.submission).delete()
+            old_url = self.video_data.get(talk.submission.code)
+            if (url or None) != old_url:
+                talk.submission.log_action(
+                    "pretalx_media_ccc_de.link.update",
+                    person=user,
+                    orga=True,
+                    old_data={"url": old_url},
+                    new_data={"url": url or None},
+                )

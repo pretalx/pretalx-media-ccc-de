@@ -1,5 +1,6 @@
 from django.db import models
 from django.utils.html import format_html
+from django_scopes import ScopedManager
 
 
 class MediaCccDeLink(models.Model):
@@ -12,6 +13,8 @@ class MediaCccDeLink(models.Model):
     release_date = models.DateTimeField(null=True, blank=True)
     duration_seconds = models.IntegerField(null=True, blank=True)
     thumbnail_url = models.URLField(null=True, blank=True)
+
+    objects = ScopedManager(event="submission__event")
 
     def __str__(self):
         return f"MediaCccDeLink: {self.submission.code}"

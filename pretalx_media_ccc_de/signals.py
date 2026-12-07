@@ -43,7 +43,7 @@ def media_ccc_de_settings(sender, request, **kwargs):
                 "plugins:pretalx_media_ccc_de:settings",
                 kwargs={"event": request.event.slug},
             ),
-            "active": request.resolver_match.url_name
+            "active": request.resolver_match.view_name
             == "plugins:pretalx_media_ccc_de:settings",
         }
     ]
@@ -52,3 +52,15 @@ def media_ccc_de_settings(sender, request, **kwargs):
 @receiver(event_copy_data, dispatch_uid="media_ccc_de_copy_data")
 def clear_copied_conference_id(sender, **kwargs):
     sender.settings.delete("media_ccc_de_id")
+
+
+@receiver(activitylog_display, dispatch_uid="pretalx_media_ccc_de_activitylog_display")
+def media_ccc_de_activitylog_display(sender, activitylog, **kwargs):
+    return {
+        "pretalx_media_ccc_de.settings.update": _(
+            "The media.ccc.de settings have been modified."
+        ),
+        "pretalx_media_ccc_de.link.update": _(
+            "The media.ccc.de recording URL has been modified."
+        ),
+    }.get(activitylog.action_type)
