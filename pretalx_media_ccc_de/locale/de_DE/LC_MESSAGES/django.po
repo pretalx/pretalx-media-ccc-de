@@ -28,7 +28,7 @@ msgstr ""
 
 #: pretalx_media_ccc_de/apps.py
 msgid "Settings"
-msgstr ""
+msgstr "Einstellungen"
 
 #: pretalx_media_ccc_de/forms.py
 #, python-brace-format
@@ -51,11 +51,11 @@ msgstr "Zur Vortragsseite"
 
 #: pretalx_media_ccc_de/signals.py
 msgid "The media.ccc.de settings have been modified."
-msgstr ""
+msgstr "Die media.ccc.de-Einstellungen wurden geändert."
 
 #: pretalx_media_ccc_de/signals.py
 msgid "The media.ccc.de recording URL has been modified."
-msgstr ""
+msgstr "Die URL der media.ccc.de-Aufzeichnung wurde geändert."
 
 #: pretalx_media_ccc_de/templates/pretalx_media_ccc_de/settings.html
 msgid "Set up media.ccc.de sync"
@@ -68,7 +68,7 @@ msgstr "URLs ändern"
 #: pretalx_media_ccc_de/views.py
 msgid "Looking for new talks – this may take a while."
 msgstr ""
-"Auchzeichnungen werden synchronisiert – das kann einen Augenblick dauern."
+"Aufzeichnungen werden synchronisiert – das kann einen Augenblick dauern."
 
 #: pretalx_media_ccc_de/views.py
 msgid "The URLs for this event have been changed."
